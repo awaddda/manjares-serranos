@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#121212">
+    <title>Dónde comprar — Manjares Serranos</title>
+    <meta name="description" content="Comercios de Córdoba y otras provincias donde comprar los embutidos y salazones de Manjares Serranos por unidad. Buscá el punto de venta más cercano en el mapa.">
+    <meta property="og:title" content="Dónde comprar — Manjares Serranos">
+    <meta property="og:description" content="Buscá en el mapa el comercio más cercano que vende Manjares Serranos.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://manjaresserranos.com.ar/donde-comprar.html">
+    <meta property="og:locale" content="es_AR">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://manjaresserranos.com.ar/donde-comprar.html">
+    <link rel="icon" href="img/logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+    <link rel="stylesheet" href="css/style.css?v=20261201b">
+</head>
+<body>
+    <a href="#main" class="skip-link">Ir al contenido</a>
+
+    <header class="site-header" id="header">
+        <div class="wrap header-inner">
+            <a href="index.html" class="header-logo" aria-label="Manjares Serranos, inicio">
+                <img src="img/logo.png" alt="Manjares Serranos" width="121" height="64">
+            </a>
+            <nav class="header-nav" aria-label="Principal">
+                <a href="productos.html" class="nav-link">Productos</a>
+                <a href="nosotros.html" class="nav-link">Nosotros</a>
+                <a href="proceso.html" class="nav-link">Proceso</a>
+                <a href="donde-comprar.html" class="nav-link" aria-current="page">Dónde comprar</a>
+            </nav>
+            <a href="https://wa.me/54354715502388" class="btn header-cta" target="_blank" rel="noopener">Consultar</a>
+            <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobileNav">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <nav class="mobile-nav" id="mobileNav" aria-label="Menú móvil">
+        <a href="productos.html" class="mobile-nav-link">Productos</a>
+        <a href="nosotros.html" class="mobile-nav-link">Nosotros</a>
+        <a href="proceso.html" class="mobile-nav-link">Proceso</a>
+        <a href="donde-comprar.html" class="mobile-nav-link">Dónde comprar</a>
+        <a href="https://wa.me/54354715502388" class="btn btn-gold" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+    </nav>
+
+    <main id="main">
+        <section class="page-head">
+            <div class="wrap">
+                <nav class="crumbs" aria-label="Ruta"><a href="index.html">Inicio</a><span aria-hidden="true">/</span><span>Dónde comprar</span></nav>
+                <h1>Dónde <span class="t">comprar</span></h1>
+                <p>Comercios de Córdoba y de otras provincias que venden nuestros productos. Buscá el más cercano y pasá a comprar.</p>
+            </div>
+        </section>
+
+        <section class="section finder-section" aria-label="Mapa de puntos de venta">
+            <div class="wrap">
+                <div class="finder" id="finder">
+                    <div class="finder-panel">
+                        <div class="finder-tools">
+                            <label class="finder-label" for="finderSearch">Buscá por localidad o comercio</label>
+                            <div class="finder-row">
+                                <input type="search" id="finderSearch" class="finder-search" placeholder="Ej.: Alta Gracia" autocomplete="off">
+                                <button type="button" class="btn finder-near" id="finderNear" hidden>Cerca mío</button>
+                            </div>
+                            <p class="finder-status" id="finderStatus" aria-live="polite"></p>
+                        </div>
+                        <ul class="finder-list" id="finderList"></ul>
+                        <div class="finder-empty" id="finderEmpty" hidden>
+                            <p>No encontramos puntos de venta con esa búsqueda.</p>
+                            <a href="https://wa.me/54354715502388?text=Hola,%20quiero%20saber%20d%C3%B3nde%20comprar%20sus%20productos" class="text-link" target="_blank" rel="noopener">Preguntanos por WhatsApp</a>
+                        </div>
+                    </div>
+                    <div class="finder-map" id="finderMap" role="region" aria-label="Mapa"></div>
+                </div>
+                <p class="finder-note">El stock de cada comercio puede variar. Si buscás un producto puntual, consultá antes de ir.</p>
+            </div>
+        </section>
+
+        <section class="cta" id="contacto" aria-labelledby="cta-title">
+            <div class="wrap">
+                <div>
+                    <p class="cta-label">Para comercios</p>
+                    <h2 id="cta-title">Vendé nuestros <span class="t">productos.</span></h2>
+                    <p class="cta-text">Si tenés un almacén, una fiambrería o un autoservicio y querés sumar Manjares Serranos, escribinos y te contamos cómo trabajamos con comercios.</p>
+                    <a href="https://wa.me/54354715502388?text=Hola,%20tengo%20un%20comercio%20y%20quiero%20vender%20sus%20productos" class="btn" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+                </div>
+                <address class="cta-contact">
+                    <a href="mailto:manjaresserranoscordoba@gmail.com">manjaresserranoscordoba@gmail.com</a>
+                    <a href="tel:+54354715502388">(03547) 15502388</a>
+                    <a href="tel:+54354715502389">(03547) 15502389</a>
+                    <span>Ruta E-56 km 9, José de la Quintana, Córdoba</span>
+                    <span>Atención telefónica: lunes a viernes de 8 a 18<br>Atención al público: lunes a sábados de 9 a 13</span>
+                </address>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <img src="img/logo.png" alt="Manjares Serranos" class="footer-logo" width="159" height="84">
+                    <p>Empresa familiar de embutidos y salazones en José de la Quintana, Córdoba. Desde 2008 elaboramos con carne seleccionada, recetas de familia y secado en cámaras con control de temperatura y humedad.</p>
+                </div>
+                <div>
+                    <h2 class="footer-title">Productos</h2>
+                    <div class="footer-links">
+                        <a href="productos.html#embutidos">Embutidos</a>
+                        <a href="productos.html#salazones">Salazones</a>
+                        <a href="productos.html">Catálogo de productos</a>
+                    </div>
+                </div>
+                <div>
+                    <h2 class="footer-title">La empresa</h2>
+                    <div class="footer-links">
+                        <a href="nosotros.html">Quiénes somos</a>
+                        <a href="proceso.html">Proceso</a>
+                        <a href="donde-comprar.html">Dónde comprar</a>
+                        <a href="#contacto">Contacto</a>
+                    </div>
+                </div>
+                <div>
+                    <h2 class="footer-title">Contacto</h2>
+                    <div class="footer-data">
+                        <span>(03547) 15502388 / 89</span>
+                        <span>manjaresserranoscordoba@gmail.com</span>
+                        <span>Ruta E-56 km 9<br>José de la Quintana, Córdoba</span>
+                        <span>Atención al público:<br>lunes a sábados de 9 a 13</span>
+                        <span>CUIT 20-20297221-8<br>RNPA 04058778, Establecimiento 302</span>
+                        <!-- Data Fiscal de ARCA (ex AFIP): reemplazar CODIGO por el del formulario F.960 y descomentar
+                        <a href="http://qr.afip.gob.ar/?qr=CODIGO" target="_F960AFIPInfo" rel="noopener" class="data-fiscal"><img src="http://www.afip.gob.ar/images/f960/DATAWEB.jpg" alt="Data Fiscal de ARCA" width="60" height="82" loading="lazy"></a> -->
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>© 2026 Manjares Serranos. Todos los derechos reservados.</span>
+                <span>Industria Argentina</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script src="js/puntos.js?v=20261201b"></script>
+    <script src="js/main.js?v=20261201b"></script>
+</body>
+</html>

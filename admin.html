@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#121212">
+    <title>Administración — Manjares Serranos</title>
+    <link rel="icon" href="img/logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;600;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+    <style>
+        :root{--black:#121212;--ink:#1A1A1A;--ink2:#222;--white:#fff;--gray:#B8B8B8;--dim:#8A8A8A;--line:#2E2E2E;--gold:#C9A24D;--gold-light:#E8CF8E;--red:#C8102E;--bordo:#6B0F1F;--ok:#3FA66B;--radius:8px;--font:'Poppins','Segoe UI',system-ui,sans-serif}
+        *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+        html{background:var(--black)}
+        body{min-height:100vh;background:var(--black);color:var(--white);font-family:var(--font);font-size:1.0625rem;font-weight:300;line-height:1.55;-webkit-font-smoothing:antialiased}
+        img{display:block;max-width:100%}
+        button,input,select,textarea{font:inherit;color:inherit}
+        button{cursor:pointer;background:none;border:0}
+        a{color:var(--gold)}
+        :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+        [hidden]{display:none!important}
+        h1,h2,h3{font-weight:900;line-height:1.1;letter-spacing:-.02em}
+        .t{font-weight:200;color:var(--gold)}
+        .wrap{width:100%;max-width:1100px;margin-inline:auto;padding-inline:1.25rem}
+
+        .bar{position:sticky;top:0;z-index:20;background:rgba(18,18,18,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
+        .bar-in{display:flex;align-items:center;gap:1rem;min-height:72px;flex-wrap:wrap;padding-block:.6rem}
+        .bar-logo img{height:46px;width:auto;filter:brightness(0) invert(1)}
+        .bar-title{font-size:1rem;font-weight:400;color:var(--gray)}
+        .bar-end{display:flex;align-items:center;gap:.75rem;margin-left:auto;flex-wrap:wrap}
+        .pending{color:var(--gold-light);font-size:.9375rem}
+
+        .btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;min-height:2.875rem;padding:.55rem 1.25rem;border:1px solid var(--white);border-radius:var(--radius);font-size:.9375rem;font-weight:400;line-height:1.1;text-decoration:none;color:var(--white);transition:background-color .15s,color .15s,border-color .15s}
+        .btn:hover{background:var(--white);color:var(--black)}
+        .btn-gold{background:var(--gold);border-color:var(--gold);color:var(--black);font-weight:900}
+        .btn-gold:hover{background:var(--white);border-color:var(--white)}
+        .btn-gold[disabled]{background:transparent;border-color:var(--line);color:var(--dim);font-weight:400;cursor:default}
+        .btn-quiet{border-color:var(--line);color:var(--gray)}
+        .btn-danger{border-color:var(--red);color:#FF8A9A}
+        .btn-danger:hover{background:var(--red);border-color:var(--red);color:var(--white)}
+        .btn-sm{min-height:2.375rem;padding:.4rem .85rem;font-size:.875rem}
+        .icon-btn{display:inline-grid;place-items:center;width:2.375rem;height:2.375rem;border:1px solid var(--line);border-radius:var(--radius);color:var(--gray);font-size:1rem}
+        .icon-btn:hover:not([disabled]){border-color:var(--gold);color:var(--gold)}
+        .icon-btn[disabled]{opacity:.3;cursor:default}
+
+        .notice{margin-top:1rem;padding:.85rem 1rem;border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:var(--radius);background:var(--ink);font-size:.9375rem}
+        .notice.is-ok{border-left-color:var(--ok)}
+        .notice.is-error{border-left-color:var(--red)}
+
+        /* Entrada */
+        .login{max-width:40rem;margin:clamp(2rem,8vh,5rem) auto;padding-inline:1.25rem}
+        .login h1{font-size:clamp(2rem,5vw,3rem);margin-bottom:1rem}
+        .login p{color:var(--gray);margin-bottom:1rem}
+        .login ol{display:grid;gap:.5rem;margin:1rem 0 1.5rem 1.25rem;color:var(--gray);font-size:.9375rem}
+        .login ol strong{color:var(--white);font-weight:600}
+        .login details{margin:1.25rem 0;padding:1rem;border:1px solid var(--line);border-radius:var(--radius);background:var(--ink)}
+        .login summary{cursor:pointer;color:var(--gold);font-weight:400}
+
+        /* Formularios */
+        .field{display:grid;gap:.35rem}
+        .field label,.field .label{font-size:.875rem;font-weight:400;color:var(--gray)}
+        .field small{color:var(--dim);font-size:.8125rem;line-height:1.4}
+        .input,select.input,textarea.input{width:100%;min-height:2.875rem;padding:.6rem .85rem;border:1px solid var(--line);border-radius:var(--radius);background:var(--black);color:var(--white);font-size:1rem;font-weight:400}
+        textarea.input{min-height:6rem;resize:vertical;line-height:1.5}
+        .input:focus{outline:0;border-color:var(--gold)}
+        .check{display:flex;align-items:flex-start;gap:.6rem;font-size:.9375rem;cursor:pointer}
+        .check input{width:1.25rem;height:1.25rem;margin-top:.15rem;accent-color:var(--gold);flex:none}
+        .grid2{display:grid;gap:1rem}
+        @media(min-width:640px){.grid2{grid-template-columns:1fr 1fr}}
+
+        /* Pestañas */
+        .tabs{display:flex;gap:.5rem;margin:2rem 0 1.5rem;border-bottom:1px solid var(--line)}
+        .tab{padding:.75rem 1rem;border-bottom:2px solid transparent;color:var(--gray);font-weight:400;margin-bottom:-1px}
+        .tab[aria-selected="true"]{border-color:var(--gold);color:var(--white);font-weight:600}
+        .tab small{margin-left:.35rem;color:var(--dim);font-weight:400}
+
+        .toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem;margin-bottom:1.25rem}
+        .toolbar .input{flex:1;min-width:14rem;max-width:26rem}
+        .help{color:var(--gray);font-size:.9375rem;margin-bottom:1.25rem;max-width:46rem}
+
+        .group{margin-bottom:2rem}
+        .group-head{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;padding-bottom:.6rem;margin-bottom:.25rem;border-bottom:1px solid var(--gold)}
+        .group-head h2{font-size:1.375rem}
+        .group-head small{color:var(--dim);font-size:.875rem;font-weight:400}
+        .rows{display:grid}
+        .row{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.4rem 1rem;align-items:center;padding:.85rem 0;border-bottom:1px solid var(--line)}
+        .row-thumb{width:52px;height:82px;object-fit:cover;border-radius:6px;background:var(--ink2);grid-row:span 2}
+        .row-pin{display:grid;place-items:center;width:52px;height:52px;border-radius:6px;background:var(--ink2);color:var(--gold);font-size:1.4rem;grid-row:span 2}
+        .row-main{min-width:0}
+        .row-name{font-weight:900;font-size:1.0625rem;line-height:1.25}
+        .row-name .t{font-weight:300}
+        .row-sub{color:var(--gray);font-size:.875rem;overflow-wrap:anywhere}
+        .badges{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.35rem}
+        .badge{padding:.1rem .5rem;border:1px solid var(--line);border-radius:4px;color:var(--gray);font-size:.75rem;font-weight:400}
+        .badge-gold{border-color:var(--gold);color:var(--gold)}
+        .badge-bordo{border-color:var(--bordo);background:var(--bordo);color:var(--white)}
+        .badge-warn{border-color:#6A5520;color:var(--gold-light)}
+        .row-actions{display:flex;flex-wrap:wrap;gap:.4rem;grid-column:2}
+        @media(min-width:760px){
+            .row{grid-template-columns:auto minmax(0,1fr) auto}
+            .row-thumb,.row-pin{grid-row:auto}
+            .row-actions{grid-column:auto;justify-content:flex-end}
+        }
+        .empty{padding:1.25rem 0;color:var(--dim)}
+
+        /* Ventanas de edición */
+        dialog.editor{width:min(46rem,calc(100% - 1.5rem));max-height:calc(100dvh - 1.5rem);margin:auto;padding:0;border:1px solid var(--line);border-radius:12px;background:var(--ink);color:var(--white);box-shadow:0 24px 60px rgba(0,0,0,.6)}
+        dialog.editor::backdrop{background:rgba(0,0,0,.72)}
+        .editor form{display:grid;gap:1.1rem;padding:1.5rem}
+        .editor-head{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+        .editor-head h2{font-size:1.5rem}
+        .editor-foot{position:sticky;bottom:-1.5rem;display:flex;flex-wrap:wrap;gap:.6rem;justify-content:flex-end;margin:0 -1.5rem -1.5rem;padding:1rem 1.5rem;border-top:1px solid var(--line);background:var(--ink)}
+        .section-label{margin-top:.5rem;padding-top:1rem;border-top:1px solid var(--line);font-size:1rem;font-weight:900}
+        .photo-field{display:grid;grid-template-columns:auto minmax(0,1fr);gap:1rem;align-items:center}
+        .photo-field img{width:90px;height:142px;object-fit:cover;border-radius:6px;background:var(--ink2)}
+        .file-btn{position:relative;overflow:hidden}
+        .file-btn input{position:absolute;inset:0;opacity:0;cursor:pointer}
+        .vars{display:grid;gap:.6rem}
+        .var-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:.6rem;align-items:center}
+        .var-row img{width:44px;height:70px;object-fit:cover;border-radius:5px;background:var(--ink2)}
+        .map-box{height:320px;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:#ddd}
+        .form-error{color:#FF8A9A;font-size:.9375rem}
+    </style>
+</head>
+<body>
+    <header class="bar">
+        <div class="wrap bar-in">
+            <a href="index.html" class="bar-logo" target="_blank" rel="noopener" aria-label="Ver la página (se abre en otra pestaña)"><img src="img/logo.png" alt="Manjares Serranos" width="87" height="46"></a>
+            <span class="bar-title">Administración</span>
+            <div class="bar-end" id="barEnd" hidden>
+                <span class="pending" id="pending" hidden>Tenés cambios sin publicar</span>
+                <button type="button" class="btn btn-gold" id="publish" disabled>Publicar cambios</button>
+                <button type="button" class="btn btn-quiet btn-sm" id="logout">Salir</button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Entrada: se hace una sola vez por computadora -->
+        <section class="login" id="login" hidden>
+            <h1>Panel de <span class="t">administración</span></h1>
+            <p>Desde acá podés agregar, cambiar o sacar productos y puntos de venta. Los cambios se ven en la página 1 o 2 minutos después de publicarlos.</p>
+            <form id="loginForm" class="field">
+                <label for="token">Clave de acceso</label>
+                <input class="input" id="token" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…" required>
+                <small>Se guarda solo en esta computadora. No la compartas.</small>
+                <div><button class="btn btn-gold" type="submit" style="margin-top:.75rem">Entrar</button></div>
+            </form>
+            <div class="notice is-error" id="loginError" hidden></div>
+            <details>
+                <summary>¿No tenés la clave? Cómo crearla (lo hace una sola vez quien administra la cuenta de GitHub)</summary>
+                <ol>
+                    <li>Entrá a <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a> con la cuenta dueña del sitio.</li>
+                    <li>En <strong>Token name</strong> poné, por ejemplo, “Panel Manjares”. En <strong>Expiration</strong> elegí la duración más larga.</li>
+                    <li>En <strong>Repository access</strong> elegí <strong>Only select repositories</strong> y marcá <strong>manjares-serranos</strong>.</li>
+                    <li>En <strong>Permissions</strong>, buscá <strong>Contents</strong> y elegí <strong>Read and write</strong>.</li>
+                    <li>Tocá <strong>Generate token</strong>, copiá la clave que empieza con <strong>github_pat_</strong> y pegala acá arriba.</li>
+                </ol>
+            </details>
+        </section>
+
+        <section class="wrap" id="app" hidden>
+            <div class="notice" id="flash" hidden></div>
+            <div class="tabs" role="tablist">
+                <button type="button" class="tab" role="tab" id="tabProd" aria-controls="viewProd" aria-selected="true">Productos <small id="countProd"></small></button>
+                <button type="button" class="tab" role="tab" id="tabPts" aria-controls="viewPts" aria-selected="false">Puntos de venta <small id="countPts"></small></button>
+            </div>
+
+            <div role="tabpanel" id="viewProd" aria-labelledby="tabProd">
+                <p class="help">Con las flechas cambiás el orden en que aparecen. Los cambios quedan guardados acá y se ven en la página cuando tocás <strong>Publicar cambios</strong>.</p>
+                <div class="toolbar"><button type="button" class="btn btn-gold" id="addProd">Agregar producto</button></div>
+                <div id="prodList"></div>
+            </div>
+
+            <div role="tabpanel" id="viewPts" aria-labelledby="tabPts" hidden>
+                <p class="help">Son los comercios que aparecen en “Dónde comprar”. Los cambios se ven en la página cuando tocás <strong>Publicar cambios</strong>.</p>
+                <div class="toolbar">
+                    <button type="button" class="btn btn-gold" id="addPt">Agregar punto de venta</button>
+                    <input class="input" type="search" id="ptSearch" placeholder="Buscar por nombre o localidad" aria-label="Buscar punto de venta">
+                </div>
+                <div id="ptList"></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Edición de producto -->
+    <dialog class="editor" id="prodDlg" aria-labelledby="prodDlgTitle">
+        <form id="prodForm" method="dialog" novalidate>
+            <div class="editor-head"><h2 id="prodDlgTitle">Producto</h2><button type="button" class="icon-btn" data-close aria-label="Cerrar">✕</button></div>
+            <div class="field">
+                <span class="label">Foto</span>
+                <div class="photo-field">
+                    <img id="pFotoPrev" alt="">
+                    <div class="field">
+                        <span class="btn btn-sm file-btn">Elegir foto<input type="file" id="pFoto" accept="image/jpeg,image/png,image/webp" aria-label="Elegir foto del producto"></span>
+                        <small>Usá una foto vertical y nítida, de al menos 800 px de ancho. Se recorta sola al formato de las tarjetas, sin estirarse.</small>
+                        <small class="form-error" id="pFotoMsg" hidden></small>
+                    </div>
+                </div>
+            </div>
+            <div class="grid2">
+                <div class="field"><label for="pNombre">Nombre (en grueso)</label><input class="input" id="pNombre" placeholder="Ej.: Salame" required></div>
+                <div class="field"><label for="pVariante">Variedad (en fino, opcional)</label><input class="input" id="pVariante" placeholder="Ej.: premium"></div>
+            </div>
+            <div class="grid2">
+                <div class="field"><label for="pEnvase">Envase (tercera línea)</label>
+                    <select class="input" id="pEnvase"><option value="">Sin envase</option><option>Envasado al vacío</option><option>Envasada al vacío</option></select></div>
+                <div class="field"><label for="pTipo">Detalle chico en dorado</label><input class="input" id="pTipo" list="tipos" placeholder="Ej.: Tripa natural"><datalist id="tipos"></datalist></div>
+            </div>
+            <div class="grid2">
+                <div class="field"><label for="pCat">Categoría</label><select class="input" id="pCat"></select></div>
+                <div class="field"><label for="pEtiqueta">Cartel sobre la foto (opcional)</label>
+                    <div style="display:flex;gap:.5rem"><input class="input" id="pEtiqueta" placeholder="Ej.: Más vendido"><select class="input" id="pEtiquetaColor" style="width:auto" aria-label="Color del cartel"><option value="dorado">Dorado</option><option value="bordo">Bordó</option></select></div></div>
+            </div>
+            <div class="field"><label for="pDesc">Descripción</label><textarea class="input" id="pDesc" placeholder="Peso, presentación y lo que lo hace especial"></textarea></div>
+            <div class="field">
+                <span class="label">Dónde se muestra</span>
+                <label class="check"><input type="checkbox" id="pDestacado"> En el inicio, en “Lo más vendido”</label>
+                <label class="check"><input type="checkbox" id="pPortada"> En el inicio, en “Nuestros productos”</label>
+                <label class="check"><input type="checkbox" id="pOculto"> Ocultarlo de la página por ahora (no se borra)</label>
+                <small>Todos los productos que no estén ocultos aparecen en el catálogo.</small>
+            </div>
+            <p class="section-label">Variedades (opcional)</p>
+            <small style="color:var(--dim);font-size:.8125rem;margin-top:-.6rem">Si el producto viene en variedades, como el salame aromatizado, cargá cada una con su foto. En el catálogo se muestra como un bloque con una foto por variedad.</small>
+            <div class="vars" id="pVars"></div>
+            <div><button type="button" class="btn btn-quiet btn-sm" id="pAddVar">Agregar variedad</button></div>
+            <p class="form-error" id="prodErr" hidden></p>
+            <div class="editor-foot">
+                <button type="button" class="btn btn-quiet" data-close>Cancelar</button>
+                <button type="submit" class="btn btn-gold">Guardar producto</button>
+            </div>
+        </form>
+    </dialog>
+
+    <!-- Edición de punto de venta -->
+    <dialog class="editor" id="ptDlg" aria-labelledby="ptDlgTitle">
+        <form id="ptForm" method="dialog" novalidate>
+            <div class="editor-head"><h2 id="ptDlgTitle">Punto de venta</h2><button type="button" class="icon-btn" data-close aria-label="Cerrar">✕</button></div>
+            <div class="field"><label for="tNombre">Nombre del comercio</label><input class="input" id="tNombre" placeholder="Ej.: Almacén de Tomás" required></div>
+            <div class="field"><label for="tDir">Dirección</label><input class="input" id="tDir" placeholder="Ej.: Sarmiento 326" required></div>
+            <div class="grid2">
+                <div class="field"><label for="tLoc">Localidad</label><input class="input" id="tLoc" list="locs" placeholder="Ej.: Alta Gracia" required><datalist id="locs"></datalist></div>
+                <div class="field"><label for="tProv">Provincia</label><input class="input" id="tProv" list="provs" placeholder="Ej.: Córdoba" required><datalist id="provs"></datalist></div>
+            </div>
+            <div class="grid2">
+                <div class="field"><label for="tHorario">Horario (opcional)</label><input class="input" id="tHorario" placeholder="Ej.: Lun a sáb de 9 a 13"></div>
+                <div class="field"><label for="tTel">Teléfono (opcional)</label><input class="input" id="tTel" inputmode="tel" placeholder="Con código de área, ej.: 3515551234"></div>
+            </div>
+            <p class="section-label">Ubicación en el mapa</p>
+            <div class="toolbar" style="margin:0"><button type="button" class="btn btn-sm" id="tFind">Buscar la dirección en el mapa</button><small id="tFindMsg" style="color:var(--gray);font-size:.875rem"></small></div>
+            <div class="map-box" id="tMap"></div>
+            <small style="color:var(--dim);font-size:.8125rem;margin-top:-.6rem">Si el pin no quedó justo sobre el local, arrastralo con el mouse (o con el dedo) hasta la puerta.</small>
+            <label class="check"><input type="checkbox" id="tAprox"> La ubicación es aproximada (en la página se avisa)</label>
+            <p class="form-error" id="ptErr" hidden></p>
+            <div class="editor-foot">
+                <button type="button" class="btn btn-quiet" data-close>Cancelar</button>
+                <button type="submit" class="btn btn-gold">Guardar punto de venta</button>
+            </div>
+        </form>
+    </dialog>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script src="js/admin.js?v=20261201b"></script>
+</body>
+</html>
