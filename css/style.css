@@ -419,6 +419,9 @@ html:has(.detail[open]){overflow:hidden}
     .story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:4rem;align-items:start}
     .story .section-head{margin-bottom:0}
 }
+.stages-years{margin-top:clamp(2.5rem,5vw,4rem)}
+.stages-years .stage::before{content:attr(data-year)}
+@media(min-width:1024px){.stages-years{grid-template-columns:repeat(3,1fr)}}
 
 /* Inicio: zonas de entrega */
 .zones{display:grid;gap:.75rem}
