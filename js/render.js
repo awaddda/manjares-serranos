@@ -3,7 +3,7 @@
 (function(){
     var data=window.PRODUCTOS;
     if(!data||!data.productos)return;
-    var WA='https://wa.me/54354715502388';
+    var WA='https://wa.me/5493547502388';
     var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
     var full=function(p){return [p.nombre,p.variante,p.envase?p.envase.toLowerCase():''].filter(Boolean).join(' ')};
     var wa=function(p){return WA+'?text='+encodeURIComponent('Hola, quiero consultar por '+full(p))};
