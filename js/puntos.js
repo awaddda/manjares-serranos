@@ -2,7 +2,7 @@
    Si lo cambiás a mano, respetá el formato: comillas dobles y comas entre elementos.
    aprox: true quiere decir que el punto del mapa es aproximado. */
 window.PUNTOS = [
-    {"nombre": "Fábrica Manjares Serranos", "direccion": "Ruta E-56 km 9", "localidad": "José de la Quintana", "provincia": "Córdoba", "lat": -31.80332, "lng": -64.40313, "aprox": true, "horario": "Atención al público: lun a sáb de 9 a 13", "telefono": "354715502388", "tipo": "fabrica"},
+    {"nombre": "Fábrica Manjares Serranos", "direccion": "Ruta E-56 km 9", "localidad": "José de la Quintana", "provincia": "Córdoba", "lat": -31.80332, "lng": -64.40313, "aprox": true, "horario": "Atención al público: lun a sáb de 9 a 13", "telefono": "93547502388", "tipo": "fabrica"},
     {"nombre": "L’épicier", "direccion": "Sarmiento 326", "localidad": "Alta Gracia", "provincia": "Córdoba", "lat": -31.65572, "lng": -64.43852},
     {"nombre": "Elena", "direccion": "Av. del Libertador Gral. San Martín 685", "localidad": "Alta Gracia", "provincia": "Córdoba", "lat": -31.65878, "lng": -64.42488},
     {"nombre": "Doña Impira", "direccion": "Av. del Libertador Gral. San Martín 1232", "localidad": "Alta Gracia", "provincia": "Córdoba", "lat": -31.65838, "lng": -64.41879},
